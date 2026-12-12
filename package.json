@@ -10,6 +10,6 @@
   "license": "UNLICENSED",
   "private": "true",
   "dependencies": {
-    "@vivliostyle/cli": "^8.3.0"
+    "@vivliostyle/cli": "^11.6.1"
   }
 }
