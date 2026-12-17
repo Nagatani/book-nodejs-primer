@@ -9,7 +9,7 @@
   <div class="cover-titles">
     <p class="cover-subtitle">JavaScript (ESM) &amp; Node.js 24 LTS</p>
     <h1 class="cover-title"><span class="cover-title-en">Node.js</span><br><span class="cover-title-ja">でWebアプリケーションを<br>作るための入門書</span></h1>
-    <p class="cover-lead">非同期処理・HTTPサーバーから認証・DB・テスト・デプロイまで</p>
+    <p class="cover-lead">JSの基本・ブラウザーからサーバーサイド・DB・総合演習まで</p>
     <p class="cover-lecture edition-lecture"><span data-lecture-label></span>　講義資料</p>
   </div>
 
