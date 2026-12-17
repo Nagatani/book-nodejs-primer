@@ -1,0 +1,155 @@
+# 表記の統一（JIS Z 8301:2019 と内閣告示「外来語の表記」に従う）
+# - 英語の語末の -er・-or・-ar に当たる外来語は、長音符号「ー」を付ける（2026-11-11〜）
+# - 語末が -y の語（メモリ、ディレクトリ、ライブラリ、ファクトリなど）は長音符号を付けない
+# 続けて -ing・-bility・-able の形になる語（フィルタリング、ユーザビリティ、リーダブル）は対象外
+# textlint（npm run lint）の prh ルールとして使う。コードブロックとインラインコードは対象外
+version: 1
+rules:
+  - expected: コンストラクター
+    pattern: /コンストラクタ(?!ー|リング|ビリティ|ブル)/
+  - expected: コンパイラー
+    pattern: /コンパイラ(?!ー|リング|ビリティ|ブル)/
+  - expected: パラメーター
+    pattern: /パラメータ(?!ー)/
+  - expected: フォルダー
+    pattern: /フォルダ(?!ー|リング|ビリティ|ブル)/
+  - expected: イテレーター
+    pattern: /イテレータ(?!ー)/
+  - expected: リスナー
+    pattern: /リスナ(?!ー|リング|ビリティ|ブル)/
+  - expected: カウンター
+    pattern: /カウンタ(?!ー|リング|ビリティ|ブル)/
+  - expected: バッファー
+    pattern: /バッファ(?!ー|リング|ビリティ|ブル)/
+  - expected: エディター
+    pattern: /エディタ(?!ー|リング|ビリティ|ブル)/
+  - expected: ポインター
+    pattern: /ポインタ(?!ー|リング|ビリティ|ブル)/
+  - expected: コンピューター
+    pattern: /コンピュータ(?!ー)/
+  - expected: コンテナー
+    pattern: /コンテナ(?!ー|リング|ビリティ|ブル)/
+  - expected: インストーラー
+    pattern: /インストーラ(?!ー)/
+  - expected: ハンドラー
+    pattern: /ハンドラ(?!ー|リング|ビリティ|ブル)/
+  - expected: プログラマー
+    pattern: /プログラマ(?!ー|リング|ビリティ|ブル)/
+  - expected: ブラウザー
+    pattern: /ブラウザ(?!ー|リング|ビリティ|ブル)/
+  - expected: アクセサー
+    pattern: /アクセサ(?!ー|リング|ビリティ|ブル)/
+  - expected: ゲッター
+    pattern: /ゲッタ(?!ー|リング|ビリティ|ブル)/
+  - expected: セッター
+    pattern: /セッタ(?!ー|リング|ビリティ|ブル)/
+  - expected: インタプリター
+    pattern: /インタプリタ(?!ー|リング|ビリティ|ブル)/
+  - expected: デバッガー
+    pattern: /デバッガ(?!ー|リング|ビリティ|ブル)/
+  - expected: メンバー
+    pattern: /メンバ(?!ー|リング|ビリティ|ブル)/
+  - expected: アダプター
+    pattern: /アダプタ(?!ー|リング|ビリティ|ブル)/
+  - expected: プレースホルダー
+    pattern: /プレースホルダ(?!ー)/
+  - expected: ビルダー
+    pattern: /ビルダ(?!ー|リング|ビリティ|ブル)/
+  - expected: レジスター
+    pattern: /レジスタ(?!ー|リング|ビリティ|ブル)/
+  - expected: サーバー
+    pattern: /サーバ(?!ー)/
+  - expected: プロセッサー
+    pattern: /プロセッサ(?!ー|リング|ビリティ|ブル)/
+  - expected: マネージャー
+    pattern: /マネージャ(?!ー)/
+  - expected: バリデーター
+    pattern: /バリデータ(?!ー)/
+  - expected: エクスプローラー
+    pattern: /エクスプローラ(?!ー)/
+  - expected: ファンクター
+    pattern: /ファンクタ(?!ー|リング|ビリティ|ブル)/
+  - expected: ユーザー
+    pattern: /ユーザ(?!ー|ビリティ)/
+  - expected: ヘッダー
+    pattern: /ヘッダ(?!ー|リング|ビリティ|ブル)/
+  - expected: フィルター
+    pattern: /フィルタ(?!ー|リング|ビリティ|ブル)/
+  - expected: モニター
+    pattern: /モニタ(?!ー|リング|ビリティ|ブル)/
+  - expected: スキャナー
+    pattern: /スキャナ(?!ー|リング|ビリティ|ブル)/
+  - expected: レンダラー
+    pattern: /レンダラ(?!ー|リング|ビリティ|ブル)/
+  - expected: ラッパー
+    pattern: /ラッパ(?!ー|リング|ビリティ|ブル)/
+  - expected: コレクター
+    pattern: /コレクタ(?!ー|リング|ビリティ|ブル)/
+  - expected: ジェネレーター
+    pattern: /ジェネレータ(?!ー)/
+  - expected: オペレーター
+    pattern: /オペレータ(?!ー)/
+  - expected: ワーカー
+    pattern: /ワーカ(?!ー)/
+  - expected: スケジューラー
+    pattern: /スケジューラ(?!ー)/
+  - expected: エンコーダー
+    pattern: /エンコーダ(?!ー)/
+  - expected: デコーダー
+    pattern: /デコーダ(?!ー)/
+  - expected: ローダー
+    pattern: /ローダ(?!ー)/
+  - expected: ドライバー
+    pattern: /ドライバ(?!ー|リング|ビリティ|ブル)/
+  - expected: パーサー
+    pattern: /パーサ(?!ー)/
+  - expected: トリガー
+    pattern: /トリガ(?!ー|リング|ビリティ|ブル)/
+  - expected: プロバイダー
+    pattern: /プロバイダ(?!ー|リング|ビリティ|ブル)/
+  - expected: ディスパッチャー
+    pattern: /ディスパッチャ(?!ー|リング|ビリティ|ブル)/
+  - expected: コンバーター
+    pattern: /コンバータ(?!ー)/
+  - expected: イニシャライザー
+    pattern: /イニシャライザ(?!ー|リング|ビリティ|ブル)/
+  - expected: シリアライザー
+    pattern: /シリアライザ(?!ー|リング|ビリティ|ブル)/
+  - expected: セレクター
+    pattern: /セレクタ(?!ー|リング|ビリティ|ブル)/
+  - expected: コネクター
+    pattern: /コネクタ(?!ー|リング|ビリティ|ブル)/
+  - expected: インジケーター
+    pattern: /インジケータ(?!ー)/
+  - expected: リーダー
+    pattern: /リーダ(?!ー|ーシップ)/
+  - expected: ライター
+    pattern: /ライタ(?!ー|リング|ビリティ|ブル)/
+  - expected: マッパー
+    pattern: /マッパ(?!ー|リング|ビリティ|ブル)/
+  - expected: ブローカー
+    pattern: /ブローカ(?!ー)/
+  - expected: フォーマッター
+    pattern: /フォーマッタ(?!ー|リング|ビリティ|ブル)/
+  - expected: マスター
+    pattern: /マスタ(?!ー|リング|ビリティ|ブル)/
+  - expected: プロファイラー
+    pattern: /プロファイラ(?!ー|リング|ビリティ|ブル)/
+  - expected: コンビネーター
+    pattern: /コンビネータ(?!ー)/
+  - expected: セパレーター
+    pattern: /セパレータ(?!ー)/
+  - expected: コントローラー
+    pattern: /コントローラ(?!ー)/
+  - expected: アキュムレーター
+    pattern: /アキュムレータ(?!ー)/
+  - expected: ファクトリ
+    pattern: ファクトリー
+  - expected: インターフェイス
+    pattern: /インタ[ーァ]?フェ[ーイ]?ス/
+  - expected: 関数型インターフェイス
+    pattern: 関数インターフェイス
+  - expected: 検査例外
+    pattern: チェック例外
+  - expected: しくみ
+    pattern: 仕組み

@@ -1,0 +1,35 @@
+本リポジトリのライセンス
+
+Copyright (c) 2026 Hidehiro Nagatani
+
+1. 書籍の文章・図（All Rights Reserved）
+
+   書籍『Node.jsでWebアプリケーションを作るための入門書』の
+   原稿（manuscripts/）、図の元データと画像（docs/diagrams/、manuscripts/images/）、
+   表紙、および sample-code/・appendix/・exercises/ にある解説文書（README.md など
+   Markdownの文書）は、著作権法により保護されています。
+   著者の許諾なく、複製・転載・再配布・改変して公開することを禁じます。
+   個人の学習のために閲覧・印刷することは自由です。
+
+2. サンプルコード（MIT License）
+
+   sample-code/・appendix/・exercises/ にあるソースコード（.js / .mjs などのプログラム）と、
+   その設定ファイル（package.json など）は、MITライセンスで公開します。
+   条文は LICENSE-CODE を参照してください。商用・非商用を問わず、自由に利用・改変・
+   再配布できます。
+
+3. 本を作る仕組み（MIT License）
+
+   本をビルド・検査する仕組み、すなわち scripts/、theme/（下の表紙のデザインを
+   除く）と、vivliostyle.config.js・package.json・.textlintrc.json・prh-rules.yml・
+   .github/ などの設定ファイルも、MITライセンスで公開します。条文は LICENSE-CODE を
+   参照してください。
+
+   ただし、表紙のデザイン（theme/my-theme/cover-theme.css と
+   manuscripts/images/cover-motif.svg）は1の「表紙」に含め、MITライセンスの対象と
+   しません。
+
+4. 上記以外
+
+   docs/ にある文書（執筆の手順書・分析・要約など）は、1と同じく著作権法により保護されて
+   います。上記のどれに当たるかわからないファイルは、著者へお問い合わせください（GitHubのIssue）。

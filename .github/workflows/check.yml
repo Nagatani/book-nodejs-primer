@@ -1,0 +1,48 @@
+name: Check manuscript consistency
+
+# pushとプルリクエストのたびに、構成・索引・図・サンプル構文の整合性を検査する。
+# 時間のかかる検査（textlint、紙面のコード折り返しなど）は手元で npm run check:local を流す。
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: 章・演習・付録・用語集・相互参照ガイドの検査
+        run: npm run check:structure
+
+      - name: CLAUDE.md表記ルールの検査
+        run: npm run check:compliance
+
+      - name: 索引と要約が最新か
+        run: npm run index:check
+
+      - name: 図の元データと画像の対応
+        run: npm run check:diagrams
+
+      - name: Node.jsサンプルコードの構文検査
+        run: npm run check:node

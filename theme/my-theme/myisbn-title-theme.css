@@ -1,0 +1,18 @@
+@charset "UTF-8";
+/*
+ * MyISBNの本文PDFの1ページ目（中表紙）。表紙のテーマ（cover-theme.css）と
+ * KDP用の白地の本扉（kdp-title-theme.css）に重ねて、紙の大きさをJIS B5にする。
+ * MyISBNは1ページ目を中表紙、2ページ目を白紙にする決まりなので、中表紙の文書の最後に
+ * 空のページを1枚足す（Vivliostyleは文書の先頭の break-before: recto を見ないので、
+ * 目次の側で右ページに送ることはできない）。
+ */
+
+@page {
+  size: 182mm 257mm;
+}
+
+body::after {
+  content: "";
+  display: block;
+  break-before: page;
+}

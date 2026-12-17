@@ -1,0 +1,36 @@
+#!/bin/sh
+# 共有のpre-commitフック（有効にする: git config core.hooksPath scripts/git-hooks）
+# 速く誤検出の少ない検査だけを行う。textlintや詳細検査は手元の npm run check:local で行う。
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if ! command -v node >/dev/null 2>&1; then
+    echo "pre-commit: nodeが見つからないため検査を省略しました"
+    exit 0
+fi
+
+# 1. 章・演習・付録・用語集・相互参照ガイドの食い違い（あればコミットを止める）
+if ! node scripts/check-structure.js; then
+    echo ""
+    echo "pre-commit: 構成の食い違いがあるためコミットを中止しました（npm run check:structure）"
+    exit 1
+fi
+
+# 2. CLAUDE.mdのルール（エラーがあればコミットを止める）
+out=$(node scripts/check-claude-md-compliance.js 2>&1)
+if [ $? -ne 0 ]; then
+    echo "$out" | tail -40
+    echo ""
+    echo "pre-commit: CLAUDE.mdのルール違反があるためコミットを中止しました（npm run check:compliance）"
+    exit 1
+fi
+echo "CLAUDE.mdのルール: エラーなし"
+
+# 3. Node.jsサンプルコードの構文チェック
+if ! node scripts/check-node-samples.js; then
+    echo ""
+    echo "pre-commit: サンプルコードに構文エラーがあるためコミットを中止しました（npm run check:node）"
+    exit 1
+fi
+
+exit 0

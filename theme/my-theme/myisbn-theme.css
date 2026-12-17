@@ -1,0 +1,34 @@
+@charset "UTF-8";
+/*
+ * MyISBN（デザインエッグ社）の紙の本の本文PDF用のテーマ。本文・前付け・用語集のテーマに重ねて使う
+ * （vivliostyle.config.js で BOOK_TARGET=myisbn のときだけ加える。手順は docs/publishing/10-myisbn.md）。
+ *
+ * MyISBNのB5はJIS B5（182×257mm）だけで、通常のテーマのISO B5（176×250mm）より幅が6mm、高さが7mm大きい。
+ * 本文の版面（幅141mm）を変えずに余白を広げ、ページの区切りが通常の版とほぼ同じになるようにする。
+ *   左右: のど22mm・小口19mm（通常は20mm・15mm）
+ *   天地: 天18mm・地22mm（通常は15mm・18mm）
+ * MyISBNの余白の最低値（2026-12-06に著者が確かめた）は天・地・小口とも6.5mm、
+ * のどはページ数で決まり 〜300ページ13mm、〜500ページ16mm、〜700ページ20mm、〜800ページ23mm。
+ * 柱とノンブルは天・地の余白の中に置くので、紙の端から6.5mm以上離れる（天は約9mm）。
+ * ページ数が区分をまたいだら（上巻は2026-12-06に約370ページ）、のどを見直す。
+ * 本文PDFには塗り足しもトンボも付けない（原稿の大きさ＝仕上がりの大きさ）。
+ */
+
+@page {
+  size: 182mm 257mm;
+}
+
+@page:left {
+  margin-block: 18mm 22mm;
+  margin-inline: 19mm 22mm;
+}
+
+@page:right {
+  margin-block: 18mm 22mm;
+  margin-inline: 22mm 19mm;
+}
+
+/* ノンブルは中表紙から通しのアラビア数字なので、目次の「はじめに」も前付けのローマ数字にしない */
+.book-toc li a[href^="preface"]::after {
+  content: target-counter(attr(href url), page);
+}
