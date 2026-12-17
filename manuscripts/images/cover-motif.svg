@@ -1,47 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" width="880" height="560">
-  <!-- 表紙の模様: 継承関係でつながったクラスの箱（クラス図）を線で描く -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" width="880" height="540">
+  <!-- 表紙の模様: クライアント → Node.js（六角形コア＋イベントループ） → DB・外部サービス・ストリームの非同期構成 -->
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="0.8" fill="#8da9c4" fill-opacity="0.16"/>
+      <circle cx="1" cy="1" r="0.85" fill="#89b5a6" fill-opacity="0.18"/>
     </pattern>
-    <g id="cls">
-      <rect x="0" y="0" width="150" height="100" rx="3" fill="#0e2a4a"/>
-      <rect x="0" y="0" width="150" height="100" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
-      <line x1="0" y1="30" x2="150" y2="30" stroke="currentColor" stroke-width="1.5"/>
-      <line x1="0" y1="64" x2="150" y2="64" stroke="currentColor" stroke-width="1.5"/>
-      <rect x="40" y="12" width="70" height="7" rx="3.5" fill="currentColor" fill-opacity="0.8"/>
-      <rect x="14" y="40" width="80" height="5" rx="2.5" fill="currentColor" fill-opacity="0.5"/>
-      <rect x="14" y="51" width="56" height="5" rx="2.5" fill="currentColor" fill-opacity="0.5"/>
-      <rect x="14" y="74" width="96" height="5" rx="2.5" fill="currentColor" fill-opacity="0.5"/>
-      <rect x="14" y="85" width="66" height="5" rx="2.5" fill="currentColor" fill-opacity="0.5"/>
-    </g>
-    <path id="tri" d="M0 0 L-11 18 L11 18 Z" fill="#0e2a4a" stroke="currentColor" stroke-width="2"/>
-    <radialGradient id="fade" cx="0.7" cy="0.6" r="0.6">
+    <radialGradient id="fade" cx="0.62" cy="0.54" r="0.58">
       <stop offset="0" stop-color="#fff"/>
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </radialGradient>
-    <mask id="fadeMask"><rect width="880" height="560" fill="url(#fade)"/></mask>
+    <mask id="fadeMask"><rect width="880" height="540" fill="url(#fade)"/></mask>
+
+    <!-- ブラウザー／クライアント箱 -->
+    <g id="browser-box">
+      <rect x="0" y="0" width="146" height="94" rx="5" fill="#0c2e26" stroke="currentColor" stroke-width="2"/>
+      <line x1="0" y1="24" x2="146" y2="24" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="14" cy="12" r="3" fill="currentColor" fill-opacity="0.7"/>
+      <circle cx="25" cy="12" r="3" fill="currentColor" fill-opacity="0.45"/>
+      <circle cx="36" cy="12" r="3" fill="currentColor" fill-opacity="0.3"/>
+      <rect x="16" y="38" width="84" height="6" rx="3" fill="currentColor" fill-opacity="0.7"/>
+      <rect x="16" y="52" width="112" height="5" rx="2.5" fill="currentColor" fill-opacity="0.4"/>
+      <rect x="16" y="64" width="68" height="5" rx="2.5" fill="currentColor" fill-opacity="0.4"/>
+      <rect x="16" y="76" width="96" height="5" rx="2.5" fill="currentColor" fill-opacity="0.3"/>
+    </g>
+
+    <!-- サービス／ミドルウェアカード -->
+    <g id="service-box">
+      <rect x="0" y="0" width="140" height="72" rx="4" fill="#0c2e26" stroke="currentColor" stroke-width="2"/>
+      <rect x="14" y="16" width="64" height="7" rx="3.5" fill="currentColor" fill-opacity="0.75"/>
+      <rect x="14" y="34" width="108" height="5" rx="2.5" fill="currentColor" fill-opacity="0.4"/>
+      <rect x="14" y="48" width="82" height="5" rx="2.5" fill="currentColor" fill-opacity="0.4"/>
+    </g>
+
+    <!-- データベース円柱 -->
+    <g id="db-cyl">
+      <path d="M0 16 V76 C0 86 116 86 116 76 V16 Z" fill="#0c2e26" stroke="currentColor" stroke-width="2"/>
+      <ellipse cx="58" cy="16" rx="58" ry="13" fill="#0c2e26" stroke="currentColor" stroke-width="2"/>
+      <path d="M0 36 C0 46 116 46 116 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.65"/>
+      <path d="M0 56 C0 66 116 66 116 56" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.65"/>
+    </g>
+
+    <!-- 矢印マーカー -->
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#89b5a6" fill-opacity="0.75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#74db82"/>
+    </marker>
   </defs>
-  <rect width="880" height="560" fill="url(#grid)" mask="url(#fadeMask)"/>
-  <g fill="none" stroke="#8da9c4" stroke-opacity="0.6" stroke-width="2" color="#8da9c4">
-    <!-- 線（子の上辺から親の下辺へ） -->
-    <path d="M595 148 V190 M405 230 V190 H785 V230"/>
-    <path d="M405 348 V390 M275 430 V390 H495 V430"/>
-    <path d="M785 348 V390 M695 430 V390 H875 V430"/>
+
+  <!-- 背景ドットグリッド -->
+  <rect width="880" height="540" fill="url(#grid)" mask="url(#fadeMask)"/>
+
+  <!-- 接続線（非同期リクエスト・データフロー） -->
+  <g fill="none" stroke="#89b5a6" stroke-opacity="0.58" stroke-width="2">
+    <!-- 左（クライアント群）→ 中央コア -->
+    <path d="M276 142 H346 V240 H404" marker-end="url(#arrow-muted)"/>
+    <path d="M276 362 H346 V288 H404" marker-end="url(#arrow-muted)"/>
+    <!-- 中央コア → 右上（Router / API） -->
+    <path d="M582 232 H642 V106 H692" marker-end="url(#arrow-muted)"/>
+    <!-- 中央コア → 右中（Database） -->
+    <path d="M598 264 H706" marker-end="url(#arrow-muted)"/>
+    <!-- 中央コア → 右下（Worker / Storage） -->
+    <path d="M582 296 H642 V420 H692" marker-end="url(#arrow-muted)"/>
+    <!-- 下部補助ノード接続 -->
+    <path d="M496 368 V436" stroke-dasharray="5 5"/>
+    <path d="M496 158 V90" stroke-dasharray="5 5"/>
   </g>
-  <g color="#8da9c4" opacity="0.7">
-    <use href="#tri" x="595" y="130"/>
-    <use href="#tri" x="405" y="330"/>
-    <use href="#tri" x="785" y="330"/>
-    <use href="#cls" x="520" y="30"/>
-    <use href="#cls" x="710" y="230"/>
-    <use href="#cls" x="200" y="430"/>
-    <use href="#cls" x="420" y="430"/>
-    <use href="#cls" x="620" y="430"/>
-    <use href="#cls" x="800" y="430"/>
+
+  <!-- 周辺のノード（控えめなセージ色） -->
+  <g color="#89b5a6" opacity="0.74">
+    <!-- 左上・左下: Webクライアント -->
+    <use href="#browser-box" x="130" y="95"/>
+    <use href="#browser-box" x="130" y="315"/>
+
+    <!-- 上・下: 補助モジュールノード -->
+    <use href="#service-box" x="426" y="18"/>
+    <use href="#service-box" x="426" y="438"/>
+
+    <!-- 右上: 外部API / サービス -->
+    <use href="#service-box" x="698" y="70"/>
+
+    <!-- 右中: データベース -->
+    <use href="#db-cyl" x="712" y="218"/>
+
+    <!-- 右下: テスト・デプロイ -->
+    <use href="#service-box" x="698" y="384"/>
   </g>
-  <!-- 1つだけ明るい色で示す -->
-  <g color="#f2a65a">
-    <use href="#cls" x="330" y="230"/>
+
+  <!-- 中央コア: Node.js 六角形＋イベントループ（1か所だけ差し色でハイライト） -->
+  <g transform="translate(496, 264)">
+    <!-- 外側の薄い六角形ハロー -->
+    <polygon points="0,-116 100,-58 100,58 0,116 -100,58 -100,-58"
+             fill="#0c2e26" fill-opacity="0.92"
+             stroke="#74db82" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <!-- メインの六角形 -->
+    <polygon points="0,-96 83,-48 83,48 0,96 -83,48 -83,-48"
+             fill="#0c2e26"
+             stroke="#74db82" stroke-width="2.6"/>
+    <!-- 内側のイベントループ環（3分割アーク＋矢印） -->
+    <path d="M 0,-46 A 46,46 0 0,1 39.8,23" fill="none" stroke="#74db82" stroke-width="2.4" marker-end="url(#arrow-accent)"/>
+    <path d="M 39.8,23 A 46,46 0 0,1 -39.8,23" fill="none" stroke="#74db82" stroke-width="2.4" marker-end="url(#arrow-accent)"/>
+    <path d="M -39.8,23 A 46,46 0 0,1 0,-46" fill="none" stroke="#74db82" stroke-width="2.4" marker-end="url(#arrow-accent)"/>
+    <!-- 中心コア点 -->
+    <circle cx="0" cy="0" r="10" fill="#74db82" fill-opacity="0.18" stroke="#74db82" stroke-width="2"/>
+    <circle cx="0" cy="0" r="3.5" fill="#74db82"/>
   </g>
 </svg>
