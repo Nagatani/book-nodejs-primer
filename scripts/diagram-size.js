@@ -80,8 +80,8 @@ if (require.main === module) {
   const problems = [];
   const warnings = [];
 
-  const sources = new Set(glob.sync('*.mmd', { cwd: DIAGRAMS_DIR }).map((f) => path.basename(f, '.mmd')));
-  const images = new Set(fs.readdirSync(IMAGES_DIR).filter((f) => /\.(png|svg)$/.test(f)));
+  const sources = new Set(fs.existsSync(DIAGRAMS_DIR) ? glob.sync('*.mmd', { cwd: DIAGRAMS_DIR }).map((f) => path.basename(f, '.mmd')) : []);
+  const images = new Set(fs.existsSync(IMAGES_DIR) ? fs.readdirSync(IMAGES_DIR).filter((f) => /\.(png|svg)$/.test(f)) : []);
   const refs = new Map(); // 画像ファイル名 -> 原稿の場所
   for (const md of glob.sync('*.md', { cwd: MANUSCRIPTS }).sort()) {
     fs.readFileSync(path.join(MANUSCRIPTS, md), 'utf8').split('\n').forEach((line, i) => {
